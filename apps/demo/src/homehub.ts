@@ -270,9 +270,6 @@ export class HomeHub {
 		await this._hub.subscribe("command", "/home/thermostat/*", (message) =>
 			this._handleThermostat(message)
 		);
-		await this._hub.subscribe("command", "/home/afzuiging", (message) =>
-			this._handleAfzuiging(message)
-		);
 	}
 
 	private async _handleValue(name: string, value: number): Promise<void> {
@@ -331,19 +328,6 @@ export class HomeHub {
 				await this._home.setBadkamerThermostaat(level * 100);
 				break;
 		}
-	}
-
-	private async _handleAfzuiging(message: Message): Promise<void> {
-		if (message.topic !== "/home/afzuiging") {
-			throw new Error("invalid topic");
-		}
-
-		const level = message.data;
-		console.log(`HomeHub received afzuiging level=${level}`);
-		if (level !== 0 && level !== 1 && level !== 2) {
-			throw new Error(`invalid afzuiging level ${level}`);
-		}
-		await this._home.setZolderAfzuiging(level);
 	}
 
 	private async _publishScene(name: string): Promise<void> {
